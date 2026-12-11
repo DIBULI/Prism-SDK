@@ -18,14 +18,14 @@ the standalone maintenance workflow below.
 
 ## Full application packages
 
-Current 1.4.0 builds also support integrated format v3: one user-selected ZIP
+Current 1.4.1 builds also support integrated format v3: one user-selected ZIP
 contains a validated full package and uses its Agent's embedded installer setup.
 This automatically upgrades the installer on 1.3.x devices; no separate bridge
 package is needed. The Sensor Board is programmed once. All application checks
 and qualified RK Loader write/readback finish before success is reported. After
 success, restart the whole device once to activate the Loader. Intermediate
 Agent service and Sensor Board restarts are automatic, without an RK reboot.
-Use the updated 1.4.0 SDK/Viewer build for v3 packages. 1.2.x is outside this
+Use the updated 1.4.1 SDK/Viewer build for v3 packages. 1.2.x is outside this
 upgrade's compatibility scope. Existing boot-chain and hardware qualification
 checks remain mandatory; a rejected or interrupted update is not success.
 
@@ -40,8 +40,8 @@ Use a trusted package matching the product and installed full-updater generation
 The SDK validates the package and queries full-update capability before writes;
 an Agent 1.3.0 version string alone is not proof of capability. There is
 no automatic 1.2.0 bootstrap. V2 requires restart verification and a target
-Agent version supported by the running SDK. SDK 1.4.0 can verify 1.3.0, 1.3.1
-and 1.4.0 targets over USB, network or RK-local. It checks the exact requested
+Agent version supported by the running SDK. SDK 1.4.1 can verify 1.3.0, 1.3.1, 1.4.0
+and 1.4.1 targets over USB, network or RK-local. It checks the exact requested
 version, changed process and successful transaction digest after reconnecting;
 unknown targets are rejected before upload.
 
@@ -122,8 +122,8 @@ The device must be open and camera, IMU and LiDAR streaming must be stopped.
 3. When flashing is needed, Sensor Board commits only after QSPI update-slot
    read-back succeeds. A same-version skip sends no OTA transaction.
 4. The SDK uploads and commits the agent as the final transaction.
-5. With restart verification enabled, SDK 1.4.0 reconnects and verifies
-   supported Agent 1.3.0 / 1.3.1 / 1.4.0 targets, including changed versions.
+5. With restart verification enabled, SDK 1.4.1 reconnects and verifies
+   supported Agent 1.3.0 / 1.3.1 / 1.4.0 / 1.4.1 targets, including changed versions.
 
 When Sensor Board is flashed, its image crosses two links, so progress counts
 host-to-RK staging and RK-to-sensor-board transfer separately. A same-version skip

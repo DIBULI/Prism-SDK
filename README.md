@@ -1,4 +1,4 @@
-# Prism SDK 1.4.0
+# Prism SDK 1.4.1
 
 See [415RSV0 shared trigger groups](docs/update/v1.3.0-trigger-groups.md) for the
 matched Agent and header update used by grouped Viewer previews.
@@ -18,7 +18,7 @@ implementation or device firmware source is published here.
 
 ## Compatibility
 
-- SDK **1.4.0** supports Agent **1.3.0 / 1.3.1 / 1.4.0**. Host SDK also supports legacy **1.2.0 / 1.2.1** HELLO profiles.
+- SDK **1.4.1** supports Agent **1.3.0 / 1.3.1 / 1.4.0 / 1.4.1**. Host SDK also supports legacy **1.2.0 / 1.2.1** HELLO profiles.
 - Current matching Sensor Board: **0.5.4**; each model needs its own firmware.
   Canonical model names are **415RSV0, 413GSV0, 21312V0**; wire model IDs are unchanged.
   USB and RK-local protocol **1**. See [compatibility](ORIGIN.md) for validation limits.

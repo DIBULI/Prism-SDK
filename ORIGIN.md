@@ -1,11 +1,11 @@
-# Prism SDK 1.4.0 package and compatibility
+# Prism SDK 1.4.1 package and compatibility
 
 The distribution contains public headers, compiled libraries, examples and
 documentation. Device firmware is distributed separately.
 
 ## Compatibility
 
-- Host SDK and RK-local SDK: **1.4.0**, compatible with Agent **1.3.0/1.3.1/1.4.0**.
+- Host SDK and RK-local SDK: **1.4.1**, compatible with Agent **1.3.0/1.3.1/1.4.0/1.4.1**.
   Host connections also support legacy Agent **1.2.0/1.2.1** HELLO profiles.
   Unknown protocol versions remain rejected; legacy devices retain their feature limits.
 - Current matching Sensor Board firmware: **0.5.4**, with native RAW8 on 415RSV0 and 21312V0.
@@ -86,3 +86,11 @@ The optional device-log extension exports bounded current/previous-boot service
 and kernel diagnostics as ZIP. Requires Agent 1.4.0+ with the extension and an
 idle capture state. Uses the existing USB/network connection, with no SSH,
 automatic STOP or device-file deletion. See [device logs](docs/guides/device-logs.md).
+
+## 1.4.1 compatible upgrades
+
+All Host runtimes and the RK-local library are rebuilt from the same source.
+The 1.4.1 SDK accepts supported 1.3.0, 1.3.1, 1.4.0 and 1.4.1 full-package
+targets and retains legacy HELLO negotiation. Exact target version, process
+change and transaction completion are still checked after installation.
+The Runtime API is unchanged; use the matching headers and libraries.
