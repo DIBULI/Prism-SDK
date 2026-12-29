@@ -12,6 +12,7 @@
 #include "prism/usb/device_info.hpp"
 #include "prism/usb/datasets.hpp"
 #include "prism/usb/device_logs.hpp"
+#include "prism/usb/lidar_discovery.hpp"
 #include "prism/usb/exposure.hpp"
 #include "prism/usb/camera_control.hpp"
 #include "prism/usb/gnss_timing.hpp"
@@ -237,6 +238,8 @@ class Client {
   LidarNetworkStatus saveLidarNetworkConfiguration(
       const LidarNetworkConfiguration& configuration);
   LidarNetworkStatus probeLidarNetwork();
+  // Idle only. Searches on the device's end0 without applying any setting.
+  LidarDiscovery discoverLidars();
 
   // Streams RTCM correction bytes received by the Host application from its
   // CORS service directly to the RK-side RTK solver. These bytes are never

@@ -15,7 +15,7 @@
 
 namespace {
 
-constexpr char kExpectedSdkVersion[] = "1.4.1";
+constexpr char kExpectedSdkVersion[] = "1.4.2";
 
 struct Options {
   bool synchronize_time = false;

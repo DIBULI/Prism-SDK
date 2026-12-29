@@ -1,16 +1,14 @@
-# Prism SDK 1.4.1 package and compatibility
+# Prism SDK 1.4.2 package and compatibility
 
 The distribution contains public headers, compiled libraries, examples and
 documentation. Device firmware is distributed separately.
 
 ## Compatibility
 
-- Host SDK and RK-local SDK: **1.4.1**, compatible with Agent **1.3.0/1.3.1/1.4.0/1.4.1**.
-  Host connections also support legacy Agent **1.2.0/1.2.1** HELLO profiles.
-  Unknown protocol versions remain rejected; legacy devices retain their feature limits.
-- Current matching Sensor Board firmware: **0.5.4**, with native RAW8 on 415RSV0 and 21312V0.
-  Other models require their own matching firmware; never cross-flash model packages.
-  413GSV0 and 21312V0 naming support does not establish new hardware qualification.
+- Host and RK-local libraries require Agent **1.4.2** and target **1.4.2** upgrades.
+- Only the separate libraries under `runtime/viewer` negotiate older peers for migration. The ROS distribution uses the standard library.
+- Sensor Board **0.5.4** for standard 413GSV0 and **0.5.5** for 415RSV0.
+- LiDAR discovery extension **1** is additive.
 - Runtime API: **19** (DeviceInfo model field). Network extension: **4** (plain TCP,
   token equals Web login password). Profile/live-exposure extension: **1**.
   Native camera-control, RTK-module control, raw dataset, LiDAR power and speed extensions: **1**.
@@ -30,6 +28,12 @@ documentation. Device firmware is distributed separately.
 
 `SHA256SUMS` verifies the distributed files; Release archives also have download
 checksums. Per-platform `PROVENANCE.txt` records public compatibility information.
+The four Host SDKs and RK-local SDK were built from one source revision. Use the matching public headers and libraries. See the [1.4.2 notes](docs/release-notes/v1.4.2.md).
+
+## Historical release details
+
+These entries describe earlier SDK builds. Use the compatibility rules above for 1.4.2.
+
 The 1.4.0 update rebuilds all four platform libraries from the same source
 revision (recorded in each PROVENANCE.txt), with native RAW8 and canonical model
 names 415RSV0, 413GSV0 and 21312V0. Wire model IDs are unchanged.

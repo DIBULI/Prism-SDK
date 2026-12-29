@@ -1,6 +1,7 @@
 #pragma once
 #include "raw8_header.hpp"
 #include "raw8_rice.hpp"
+#include "raw8_b8g2.hpp"
 #include <vector>
 #include <zstd.h>
 namespace prism::capture {
@@ -21,8 +22,9 @@ inline Raw8Image decodeRaw8(const uint8_t* p,size_t n) {
   if(r.header.payload_crc_checked&&raw8PayloadCrc32(p+80,n-80)!=r.header.encoded_crc)
     throw std::runtime_error("Native RAW8 encoded CRC mismatch");
   r.pixels.resize(r.header.raw_bytes);
-  if(r.header.codec==kRaw8Rice){
-    decodeRaw8RicePayload(p+80,n-80,r.pixels.data(),r.pixels.size());
+  if(r.header.codec==kRaw8B8G2||r.header.codec==kRaw8Rice){
+    if(r.header.codec==kRaw8B8G2)decodeRaw8B8G2Payload(p+80,n-80,r.pixels.data(),r.pixels.size());
+    else decodeRaw8RicePayload(p+80,n-80,r.pixels.data(),r.pixels.size());
     if(r.header.payload_crc_checked&&raw8PayloadCrc32(r.pixels.data(),r.pixels.size())!=r.header.raw_crc)
       throw std::runtime_error("Native RAW8 decoded CRC mismatch");
     return r;

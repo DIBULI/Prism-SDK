@@ -1,5 +1,20 @@
 # LiDAR: capture, standby/wake and point data
 
+## Discover Livox devices on end0
+
+Stop capture and enable LiDAR communication. Both Host and RK-local clients can query the Agent. Search and selection are independent from saving a network configuration.
+
+```cpp
+const auto found = client.discoverLidars();
+for (const auto& d : found.devices) {
+  std::cout << d.ip << " " << d.model << " " << d.serial
+            << (d.confirmed ? " confirmed" : " broadcast only") << '\n';
+}
+```
+
+Check `found.truncated` for a partial result and `found.broadcast_available` for listener availability. Check power, cabling and the end0 address if there are no replies.
+
+
 [Documentation index](../README.md)
 
 This guide applies to both Host and RK-local clients. All four supported models

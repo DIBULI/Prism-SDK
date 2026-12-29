@@ -80,7 +80,9 @@ enum class FrameType : uint8_t {
   DatasetFiles = 0x47,
   DatasetRead = 0x48,
   DeviceLogs = 0x56,
+  LidarDiscover = 0x58,
   DeviceLogsResponse = 0xc8,
+  LidarDiscoverResponse = 0xca,
   LidarPowerGet = 0x49,
   LidarPowerSet = 0x4a,
   LidarPowerResponse = 0xc0,
@@ -286,9 +288,7 @@ struct HelloInfo {
   std::string sensor_board_version;
 };
 
-// Semantic version embedded in this Host SDK library. The agent must report
-// a supported protocol profile before Client::open/openFirst succeeds.
-// SDK 1.3.0 additionally negotiates the legacy 1.2.0/1.2.1 HELLO profiles.
+// The Agent must report the exact version embedded in this Host SDK library.
 std::string hostSdkVersion();
 
 struct DeviceVersions {

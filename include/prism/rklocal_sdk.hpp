@@ -24,6 +24,13 @@ inline constexpr const char* kDefaultSocketPath = "/run/prism/stream.sock";
 inline constexpr std::size_t kCameraCount = 4;
 inline constexpr uint32_t kWaitForever = UINT32_MAX;
 
+// The captured data still failed. The raw reader remains available for a
+// separate same-device idle check. This is never a successful STOP ACK.
+class CancelledControlStop final : public std::runtime_error {
+  friend class Client;
+  CancelledControlStop():std::runtime_error("415 exposure/gain batch cancelled before STOP"){}
+};
+
 // Read-only capability query; does not acquire a capture session or infer
 // support from product name/version. Setters continue to use Client APIs.
 struct CameraExposureCapabilities {
@@ -71,6 +78,14 @@ struct ClientOptions {
   uint32_t raw_frame_queue_capacity = 256;
   uint32_t raw_frame_queue_bytes = 16u * 1024u * 1024u;
   bool raw_camera_imu_frames = false; // opt in to duplicate raw camera/IMU events
+};
+
+// Per-connection high water marks, including the last STOP acknowledgement
+// wait. Bytes count queued payloads. Snapshot before close() clears the client.
+struct RawQueueStats {
+  std::size_t peak_events = 0, peak_bytes = 0;
+  std::size_t stop_peak_events = 0, stop_peak_bytes = 0;
+  std::string failure;
 };
 
 struct CaptureConfiguration {
@@ -299,6 +314,8 @@ class Client {
   LidarNetworkStatus lidarNetworkStatus();
   LidarNetworkStatus saveLidarNetworkConfiguration(const LidarNetworkConfiguration& configuration);
   LidarNetworkStatus probeLidarNetwork();
+  // Idle only. Searches on the device's end0 without applying any setting.
+  LidarDiscovery discoverLidars();
   RoverRtcmStatus startRoverRtcm();
   RoverRtcmStatus stopRoverRtcm();
   bool streamTransferActive() const noexcept;
@@ -313,6 +330,7 @@ class Client {
   // Timeout throws Error(Timeout), unlike the typed optional read methods.
   Frame readFrame(uint32_t timeout_ms = 3000);
   uint64_t droppedRawFrames() const noexcept;
+  RawQueueStats rawQueueStats() const;
   SystemUpgradeResult upgradeSystem(const std::string& package_path,
       const UpgradeOptions& options = {},
       const std::function<void(const SystemUpgradeProgress&)>& progress = {});

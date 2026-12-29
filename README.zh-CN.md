@@ -1,4 +1,4 @@
-# Prism SDK 1.4.1
+# Prism SDK 1.4.2
 
 **分层许可：**公开头文件、示例和集成文件采用 Apache-2.0；
 SDK 核心库保持闭源；允许随应用分发未修改的二进制并保留版权及许可，
@@ -12,8 +12,9 @@ SDK 核心库保持闭源；允许随应用分发未修改的二进制并保留�
 
 ## 版本与兼容性
 
-- SDK **1.4.1** 兼容 Agent **1.3.0 / 1.3.1 / 1.4.0 / 1.4.1**；Host SDK 另兼容旧 Agent **1.2.0 / 1.2.1** 握手。旧设备功能仍以设备实际支持为准。
-- 当前配套 Sensor Board **0.5.4**；各型号使用各自固件，不能混刷。
+- Host SDK、RK-local SDK 与 Agent 须使用 **1.4.2**。升级旧设备请使用配套的 Viewer 1.4.2。
+- 标准 413GSV0 使用传感板 **0.5.4**，415RSV0 使用 **0.5.5**。请核对型号。
+- 停止采集并启用雷达通信后，可用 `discoverLidars()` 搜索 Livox 雷达。[1.4.2 更新说明](docs/release-notes/v1.4.2.md)
   型号名称统一为 **415RSV0、413GSV0、21312V0**，线协议型号 ID 不变。
   USB/RK-local 协议版本均为 **1**；验收范围见[兼容说明](ORIGIN.md)。
 - 21312V0 的 cam0/3 使用 JPEG，cam1/2 使用4096×3072原生 RAW8。
@@ -31,7 +32,7 @@ Linux 动态库内嵌 OpenSSL，使用系统 libusb；Host 静态链接需要安
 OpenSSL 开发包。RK-local 库内嵌其依赖，仅需 pthreads/dl 和系统 C/C++ 运行库。
 `runtime/ros/` 是匹配的 SDK 安装前缀，不包含 ROS adapter 或 Docker 镜像。
 
-## 1.3.0 包含的功能
+## 1.4.2 主要功能
 
 以下是本版本的累计功能，不仅是最近一次修复。
 
@@ -50,7 +51,7 @@ OpenSSL 开发包。RK-local 库内嵌其依赖，仅需 pthreads/dl 和系统 C
 - 接收机原生 GNSS/RTK 报文、天空图和轨迹模型；不提供 Agent 内部 RTK 解算及旧 raw/smoothed 接口。
 - GNSS 输入诊断、XT32、雷达 line 字段、相机元数据。
 - [独立雷达待机/唤醒](docs/guides/lidar.md#standby-wake)，不改变采集启停行为，需配套当前 Agent。
-- 详见[更新说明](docs/update/v1.3.0.zh-CN.md)及[包兼容说明](ORIGIN.md)。
+- 详见[更新说明](docs/release-notes/v1.4.2.md)及[包兼容说明](ORIGIN.md)。
 
 新增接口见[网络、型号与 RAW8 接入指南](docs/guides/network-raw.md)。
 可选 RAW8 解码示例需要 Zstandard 开发库（Linux：`libzstd-dev`；macOS：`zstd`），

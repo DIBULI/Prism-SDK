@@ -50,7 +50,7 @@ class ProfileImageAssembler {
   std::optional<ProfileImage> ingest(const VideoChunkView& c) {
     if(c.camera_id>=4)throw std::runtime_error("invalid camera ID");
     auto& s=slots_[c.camera_id];
-    const bool raw=c.format==kRaw8Rice||c.format==kRaw12Rice||c.format==kRaw12Zstd;
+    const bool raw=c.format==kRaw8B8G2||c.format==kRaw8Rice||c.format==kRaw12Rice||c.format==kRaw12Zstd;
     if(!(c.flags&kIndependentImage)||(c.flags&~7u)||
        !(raw?((c.width==5120||c.width==4096)&&c.height==3072):(c.format==2&&c.width==1280&&c.height==1024))||
        !c.encoded_size||c.encoded_size>kProfileImageLimit||!c.data||!c.chunk_size||
@@ -232,7 +232,7 @@ inline RawImage decodeRawImage(const std::vector<uint8_t>& bytes,uint8_t format=
     r.exposure_us=decoded.exposure_us;r.gain_x1024=decoded.gain_x1024;r.pixels=std::move(decoded.packed);return r;
   }
   const auto h=parseRaw8Header(bytes.data(),bytes.size(),bytes.size());
-  if((format&&format!=h.codec)||h.codec!=kRaw8Rice)
+  if((format&&format!=h.codec)||(h.codec!=kRaw8Rice&&h.codec!=kRaw8B8G2))
     throw std::runtime_error("RAW8 format/header mismatch");
   auto decoded=decodeRaw8(bytes);
   RawImage r;r.width=h.width;r.height=h.height;r.frame_id=h.frame_id;r.source_frame_step=h.source_frame_step;

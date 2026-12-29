@@ -1,4 +1,4 @@
-# Prism SDK 1.4.1
+# Prism SDK 1.4.2
 
 See [415RSV0 shared trigger groups](docs/update/v1.3.0-trigger-groups.md) for the
 matched Agent and header update used by grouped Viewer previews.
@@ -18,8 +18,9 @@ implementation or device firmware source is published here.
 
 ## Compatibility
 
-- SDK **1.4.1** supports Agent **1.3.0 / 1.3.1 / 1.4.0 / 1.4.1**. Host SDK also supports legacy **1.2.0 / 1.2.1** HELLO profiles.
-- Current matching Sensor Board: **0.5.4**; each model needs its own firmware.
+- Match the Host SDK and RK-local SDK to **Agent 1.4.2**. Use Viewer 1.4.2 to upgrade older devices.
+- Use Sensor Board **0.5.4** on standard 413GSV0 and **0.5.5** on 415RSV0.
+- Call `discoverLidars()` with streams stopped and LiDAR communication enabled to find Livox devices. [1.4.2 release notes](docs/release-notes/v1.4.2.md)
   Canonical model names are **415RSV0, 413GSV0, 21312V0**; wire model IDs are unchanged.
   USB and RK-local protocol **1**. See [compatibility](ORIGIN.md) for validation limits.
 - 21312V0 uses JPEG on cam0/3 and 4096×3072 native RAW8 on cam1/2.
@@ -41,7 +42,7 @@ Host SDK prefixes, not ROS adapter binaries or Docker images.
 
 ## What's included
 
-This is the cumulative feature set of 1.3.0, not only the latest refresh.
+The 1.4.2 distribution includes the following features.
 
 - USB discovery, device/version/status queries, configuration and Wi-Fi hotspot management.
 - Device model in `DeviceInfo`, bounded asynchronous USB reception, and plain TCP network connections.
@@ -61,7 +62,7 @@ This is the cumulative feature set of 1.3.0, not only the latest refresh.
   pitch, baseline and solution validity from receiver observations.
 - GNSS input diagnostics, XT32 support, LiDAR line fields and camera metadata.
 - [Independent LiDAR standby / wake](docs/guides/lidar.md#standby-wake) (requires the matching current Agent package).
-- [Release notes](docs/update/v1.3.0.md), [package compatibility](ORIGIN.md) and `SHA256SUMS`.
+- [Release notes](docs/release-notes/v1.4.2.md), [package compatibility](ORIGIN.md) and `SHA256SUMS`.
 
 See [network, model and RAW8 integration](docs/guides/network-raw.md).
 The optional RAW8 decoder needs the Zstandard development library; the core SDK

@@ -90,6 +90,7 @@ def verify_package() -> None:
 
     runtime_paths = sorted((ROOT / "runtime").glob("**/libprism_usb_sdk.*"))
     runtime_paths += sorted((ROOT / "runtime/windows-x64").glob("prism_usb_sdk.dll"))
+    runtime_paths += sorted((ROOT / "runtime/viewer/windows-x64").glob("prism_usb_sdk.dll"))
     if not runtime_paths:
         raise RuntimeError("no published SDK runtimes found")
     for path in runtime_paths:
@@ -99,6 +100,8 @@ def verify_package() -> None:
             raise RuntimeError(f"runtime lacks native camera-control extension: {relative_path}")
         if b"prism_usb_sdk_get_exposure_group_api" not in contents:
             raise RuntimeError(f"runtime lacks exposure-group extension: {relative_path}")
+        if b"prism_usb_sdk_get_lidar_discovery_api" not in contents:
+            raise RuntimeError(f"runtime lacks LiDAR discovery: {relative_path}")
         if EXPECTED_EXPOSURE_LIMIT not in contents:
             raise RuntimeError(
                 f"runtime lacks the 50 us exposure limit: {relative_path}"
