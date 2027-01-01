@@ -60,7 +60,8 @@ prism::ExposureLimits setAutomaticExposureLimits(
     prism::Client& client, uint32_t min_exposure_time_us,
     uint32_t max_exposure_time_us, uint32_t min_gain_x1024,
     uint32_t max_gain_x1024) {
-  if (min_exposure_time_us < prism::kCameraMinExposureUs ||
+  const auto model = client.deviceInfo().device_model;
+  if (min_exposure_time_us < prism::cameraMinExposureUs(model) ||
       min_exposure_time_us > max_exposure_time_us ||
       max_exposure_time_us > prism::kCameraMaxExposureUs ||
       min_gain_x1024 < prism::kCameraMinGainX1024 ||

@@ -8,7 +8,7 @@
 
 [1.3.0 release summary](release-notes/v1.3.0.md)
 
-Current baseline: **SDK / Agent 1.4.2**, **413GSV0 Sensor Board 0.5.4 / 415RSV0 Sensor Board 0.5.5** (other models require their own matched firmware). Use matching
+Current baseline: **SDK / Agent 1.4.2**, **413GSV0 and 413GSV0-Mono model-specific Sensor Board 0.5.4 / 415RSV0 Sensor Board 0.5.5** (other models require their own matched firmware). Use matching
 headers and libraries. Commands in these guides run from the SDK repository root
 unless stated otherwise.
 

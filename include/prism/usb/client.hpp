@@ -198,7 +198,7 @@ class Client {
   // healthy lanes. No-argument entry stays
   // at 1 FPS for binary/source compatibility. Explicit 2 needs capable firmware.
   // Does not change persistent configuration. Mixed 21312V0 uses
-  // startProfileVideoGpu (options=3); legacy 413GSV0 uses options=0.
+  // startProfileVideoGpu (options=3); 413GSV0 and 413GSV0-Mono use options=0.
   VideoStatus startPrism415rsv0Video();
   VideoStatus startPrism415rsv0Video(uint32_t fps);
   // Either stop method stops both Camera and IMU acquisition.

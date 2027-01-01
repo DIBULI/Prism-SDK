@@ -18,6 +18,8 @@ the standalone maintenance workflow below.
 
 ## Full application packages
 
+Both 413 models use Sensor Board version 0.5.4. Select the package for the installed camera modules. The Mono package requires four monochrome modules and an online 413GSV0 or 413GSV0-Mono board. After programming, the device must report 413GSV0-Mono (model ID 5). Verify the product before choosing a package.
+
 Current 1.4.2 builds also support integrated format v3: one user-selected ZIP
 contains a validated full package and uses its Agent's embedded installer setup.
 Use Viewer 1.4.2 for migrations from 1.3.0, 1.3.1, 1.4.0 or 1.4.1. The standard SDK requires a matching 1.4.2 peer. The Sensor Board is programmed once. All application checks

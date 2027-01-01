@@ -59,7 +59,15 @@ Each SC130GS camera has an independently adjustable sensor gain:
 - `gain_x1024` accepts `1024..126976` (`1x..124x`) in multiples of `32`
   (`1/32x` steps); the default is `1024` (`1.0x`), matching register `0x0020`.
 
-The shared runtime limits default to `50..995000 us` and `1x..124x`.
+The exposure floor is 30 µs on 413GSV0-Mono (model ID 5) and 50 µs on color 413GSV0. Query the model on the connected device. In the table below, `floor_us` denotes this model-specific minimum.
+
+```cpp
+const auto model = client.deviceInfo().device_model;
+const auto floor_us = prism::cameraMinExposureUs(model);
+const auto limits = client.cameraExposureLimits();
+```
+
+The current automatic exposure minimum can be higher than the hardware minimum. The shared user ceiling defaults to 995000 µs. The gain range defaults to `1x..124x`.
 `max_exposure_time_us` is the user ceiling; the Agent separately reports the
 effective ceiling after applying the current FPS headroom. The complete
 exposure configuration and its limits are cached while acquisition is idle,
@@ -161,10 +169,10 @@ Supported ranges:
 | --- | --- |
 | `target_brightness` | `1..255`; shared by cameras 0 through 3 |
 | `CameraExposureMode` | `Automatic` or `Manual` |
-| `exposure_time_us` | `50..(floor(1000000 / camera_fps) - 5000)`; independent per camera |
+| `exposure_time_us` | `floor_us..(floor(1000000 / camera_fps) - 5000)` for each camera |
 | `gain_x1024` | `1024..126976` in steps of `32`; independent per camera |
-| `min_exposure_time_us` | `50..effective_max_exposure_time_us`; shared |
-| `max_exposure_time_us` | `50..995000`; shared user ceiling |
+| `min_exposure_time_us` | `floor_us..effective_max_exposure_time_us` for all cameras |
+| `max_exposure_time_us` | `floor_us..995000` for all cameras |
 | `effective_max_exposure_time_us` | read-only `min(max_exposure_time_us, floor(1000000 / fps) - 5000)` |
 | `min_gain_x1024` / `max_gain_x1024` | `1024..126976` in steps of `32`; shared |
 

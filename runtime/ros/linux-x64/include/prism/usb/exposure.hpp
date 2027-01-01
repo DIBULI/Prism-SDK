@@ -53,6 +53,11 @@ constexpr uint8_t kAutoExposureMinTargetBrightness = 1;
 constexpr uint8_t kAutoExposureMaxTargetBrightness = 255;
 constexpr uint8_t kAutoExposureDefaultTargetBrightness = 35;
 constexpr uint32_t kCameraMinExposureUs = 50;
+constexpr uint32_t kMonoCameraMinExposureUs = 30;
+constexpr uint32_t cameraMinExposureUs(DeviceModel model) {
+  return model == DeviceModel::Prism413GSV0Mono
+      ? kMonoCameraMinExposureUs : kCameraMinExposureUs;
+}
 constexpr uint32_t kCameraMaxExposureUs = 995000;
 constexpr uint32_t kCameraExposureHeadroomUs = 5000;
 constexpr uint32_t kCameraDefaultExposureUs = 200;
@@ -109,5 +114,8 @@ struct ExposureLimits {
 // Strictly parses the current fixed-size runtime exposure response.
 ExposureConfiguration parseExposureConfiguration(const Frame& frame);
 ExposureLimits parseExposureLimits(const Frame& frame);
+// Use a verified DeviceInfo model to interpret sub-50 us Mono responses.
+ExposureConfiguration parseExposureConfiguration(const Frame& frame, DeviceModel model);
+ExposureLimits parseExposureLimits(const Frame& frame, DeviceModel model);
 
 }  // namespace prism

@@ -19,9 +19,10 @@ implementation or device firmware source is published here.
 ## Compatibility
 
 - Match the Host SDK and RK-local SDK to **Agent 1.4.2**. Use Viewer 1.4.2 to upgrade older devices.
-- Use Sensor Board **0.5.4** on standard 413GSV0 and **0.5.5** on 415RSV0.
+- Use the **0.5.4** Sensor Board image for your specific 413 model. The color and Mono images differ. Use **0.5.5** on 415RSV0.
+- **413GSV0-Mono** reports model ID 5. Its four grayscale cameras support exposure times down to 30 µs. The color 413GSV0 retains its 50 µs minimum. [Camera controls](docs/guides/camera.md)
 - Call `discoverLidars()` with streams stopped and LiDAR communication enabled to find Livox devices. [1.4.2 release notes](docs/release-notes/v1.4.2.md)
-  Canonical model names are **415RSV0, 413GSV0, 21312V0**; wire model IDs are unchanged.
+- Existing model IDs for **413GSV0**, **415RSV0** and **21312V0** are unchanged.
   USB and RK-local protocol **1**. See [compatibility](ORIGIN.md) for validation limits.
 - 21312V0 uses JPEG on cam0/3 and 4096×3072 native RAW8 on cam1/2.
 - Windows Runtime API **19**, RTK-module control extension **1**.

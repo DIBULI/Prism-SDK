@@ -7,7 +7,8 @@ documentation. Device firmware is distributed separately.
 
 - Host and RK-local libraries require Agent **1.4.2** and target **1.4.2** upgrades.
 - Only the separate libraries under `runtime/viewer` negotiate older peers for migration. The ROS distribution uses the standard library.
-- Sensor Board **0.5.4** for standard 413GSV0 and **0.5.5** for 415RSV0.
+- Sensor Board **0.5.4** has separate images for 413GSV0 and 413GSV0-Mono. Use **0.5.5** for 415RSV0.
+- This 1.4.2 build recognizes Mono in DeviceInfo v5 (model ID 5). Update both headers and binaries when replacing an earlier 1.4.2 SDK.
 - LiDAR discovery extension **1** is additive.
 - Runtime API: **19** (DeviceInfo model field). Network extension: **4** (plain TCP,
   token equals Web login password). Profile/live-exposure extension: **1**.

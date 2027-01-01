@@ -562,9 +562,7 @@ while (running) {
 或 USB 交付时间。其后为 `exposure_us[4]`（字节 32–47）、
 `analog_gain_x1024[4]`（字节 48–63）、`digital_gain_x1024[4]`
 （字节 64–79）和 `meta_crc32`（字节 80–83）。
-`exposure_us[4]` 始终表示对应图像帧真正采用的曝光时间；手动模式和 PL 自动
-模式下有效范围都是 `50..(floor(1000000 / camera_fps) - 5000)` 微秒。自动模式报告 PL 亮度闭环为该帧选出的曝光时间，不是
-默认值或请求值。`analog_gain_x1024[4]` 报告该帧实际采用、可由运行时曝光
+`exposure_us[4]` 始终表示对应图像帧真正采用的曝光时间；手动和 PL 自动模式下，413GSV0-Mono 的下限为 30 µs，彩色 413GSV0 为 50 µs。上限为 `floor(1000000 / camera_fps) - 5000` µs。自动模式报告 PL 亮度闭环为该帧选出的曝光时间。`analog_gain_x1024[4]` 报告该帧实际采用、可由运行时曝光
 接口设置的 SC130GS 模拟增益；`digital_gain_x1024[4]` 仍为只读实际元数据。
 `meta_crc32` 直接来自 carrier 元数据头：采用带 `0xffffffff` 初值/终值异或的
 反射式 IEEE CRC32；先将字节 84–87 的 CRC 字段置零，再计算完整 88 字节

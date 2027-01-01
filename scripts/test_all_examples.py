@@ -18,7 +18,7 @@ from check_docs import check_docs
 
 ROOT = Path(__file__).resolve().parents[1]
 CONFIGURATION = "Release"
-EXPECTED_EXPOSURE_LIMIT = b"camera exposure time must be 50..995000 us"
+EXPECTED_EXPOSURE_LIMIT = b"30..995000 us for 413GSV0-Mono, 50..995000 us otherwise"
 OBSOLETE_EXPOSURE_LIMIT = b"camera exposure time must be 200..995000 us"
 
 
@@ -104,7 +104,7 @@ def verify_package() -> None:
             raise RuntimeError(f"runtime lacks LiDAR discovery: {relative_path}")
         if EXPECTED_EXPOSURE_LIMIT not in contents:
             raise RuntimeError(
-                f"runtime lacks the 50 us exposure limit: {relative_path}"
+                f"runtime lacks model-specific 30/50 us exposure limits: {relative_path}"
             )
         if OBSOLETE_EXPOSURE_LIMIT in contents:
             raise RuntimeError(

@@ -13,9 +13,10 @@ SDK 核心库保持闭源；允许随应用分发未修改的二进制并保留�
 ## 版本与兼容性
 
 - Host SDK、RK-local SDK 与 Agent 须使用 **1.4.2**。升级旧设备请使用配套的 Viewer 1.4.2。
-- 标准 413GSV0 使用传感板 **0.5.4**，415RSV0 使用 **0.5.5**。请核对型号。
+- 彩色 413GSV0 与黑白 413GSV0-Mono 使用各自的 **0.5.4** 传感板固件，415RSV0 使用 **0.5.5**。
+- **413GSV0-Mono** 的型号编号为 5。四路黑白相机最短曝光 30 µs，彩色 413GSV0 仍为 50 µs。详见[曝光控制](docs/guides/camera.md)。
 - 停止采集并启用雷达通信后，可用 `discoverLidars()` 搜索 Livox 雷达。[1.4.2 更新说明](docs/release-notes/v1.4.2.md)
-  型号名称统一为 **415RSV0、413GSV0、21312V0**，线协议型号 ID 不变。
+- 413GSV0、415RSV0、21312V0 的型号编号保持不变。
   USB/RK-local 协议版本均为 **1**；验收范围见[兼容说明](ORIGIN.md)。
 - 21312V0 的 cam0/3 使用 JPEG，cam1/2 使用4096×3072原生 RAW8。
 - Windows Runtime API **19**，RTK-module 控制扩展版本 **1**。

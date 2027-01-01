@@ -738,7 +738,7 @@ copy.
 | `image_height_per_camera` | Raw image height per camera. |
 | `meta_row_bytes` | Metadata row size in bytes. |
 | `trigger_time_ns` | Shared camera trigger rising-edge timestamp in the device time domain (boot-relative or UTC); zero means unavailable. It is not an exposure-center, MIPI-arrival, ISP, or delivery timestamp. |
-| `exposure_us[4]` | Actual exposure time used by each camera for this frame, in microseconds. Valid metadata reports `50..(floor(1000000 / camera_fps) - 5000)` in both PL-auto and manual modes. |
+| `exposure_us[4]` | Actual exposure time used by each camera for this frame, in microseconds. In PL-auto and manual modes the minimum is 30 µs on 413GSV0-Mono and 50 µs on color 413GSV0. The maximum is `floor(1000000 / camera_fps) - 5000` µs. |
 | `analog_gain_x1024[4]` | Applied per-camera SC130GS sensor gain metadata, scaled by 1024 and configurable through the runtime exposure API. |
 | `digital_gain_x1024[4]` | Read-only actual digital gain metadata, scaled by 1024. It is not configurable through the exposure API. |
 | `meta_crc32` | Metadata CRC32. |
